@@ -1,0 +1,23 @@
+{
+  "collection_name": "USDA Wood Handbook: moisture, fastenings and drying",
+  "collection_description": "Three chapters of the USDA Forest Service Wood Handbook (FPL-GTR-282, 2021): Chapter 4 (moisture relations and physical properties), Chapter 8 (fastenings) and Chapter 13 (drying and control of moisture content).",
+  "documents": [
+    {
+      "id": "wood-handbook",
+      "title": "Wood Handbook: Wood as an Engineering Material (FPL-GTR-282)",
+      "short_title": "Wood Handbook (2021)",
+      "publisher": "USDA Forest Service, Forest Products Laboratory",
+      "source_url": "https://research.fs.usda.gov/treesearch/62200",
+      "download_url": "https://research.fs.usda.gov/download/treesearch/62200.pdf",
+      "file": "data/raw/wood-handbook-fpl-gtr-282.pdf",
+      "sha256": "f0b488c5637614d8e69a07abf796f9e32d7a8df956ee75ab5cc5f64f3bd5ee6f",
+      "retrieved": "2026-10-27",
+      "licence": "US federal government work (17 U.S.C. 105): public domain in the United States. The PDF itself carries no explicit licence statement; this is an inference from the author (US Forest Service employees) and publisher. Third-party figures inside the handbook, if any, may carry their own rights.",
+      "sections": [
+        {"label": "Chapter 4. Moisture Relations and Physical Properties of Wood", "chapter": "4", "first_pdf_page": 95, "last_pdf_page": 116},
+        {"label": "Chapter 8. Fastenings", "chapter": "8", "first_pdf_page": 205, "last_pdf_page": 232},
+        {"label": "Chapter 13. Drying and Control of Moisture Content and Dimensional Changes", "chapter": "13", "first_pdf_page": 323, "last_pdf_page": 343}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+ "version": 1,
+ "corpus": "data/corpus.json",
+ "note": "Answer key written from the source text (quotes verified against indexed pages), independent of any model output. required_facts: every inner list must have at least one regex alternative matching the answer (case-insensitive).",
+ "questions": [
+  {
+   "id": "A01",
+   "type": "answerable",
+   "question": "At what temperature range is a wood sample dried in the oven-drying method for moisture content?",
+   "expected_answer": "About 101 to 105 °C (214 to 221 °F).",
+   "required_facts": [
+    [
+     "101"
+    ],
+    [
+     "105"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–2",
+     "quote": "101 to 105 °C (214 to 221 °F)"
+    }
+   ]
+  },
+  {
+   "id": "A02",
+   "type": "answerable",
+   "question": "When is a sample in the oven-drying test considered fully dry?",
+   "expected_answer": "When there is no appreciable weight change over 3-hour weighing intervals.",
+   "required_facts": [
+    [
+     "no appreciable"
+    ],
+    [
+     "3[- ]?h"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–2",
+     "quote": "until no appreciable weight change occurs in 3-h weighing intervals"
+    }
+   ]
+  },
+  {
+   "id": "A03",
+   "type": "answerable",
+   "question": "How long does a 1-inch lumber section take to reach constant weight in the oven?",
+   "expected_answer": "Roughly 12 to 48 hours (smaller specimens take less).",
+   "required_facts": [
+    [
+     "12"
+    ],
+    [
+     "48"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–2",
+     "quote": "will reach a constant weight in 12 to 48 h"
+    }
+   ]
+  },
+  {
+   "id": "A04",
+   "type": "answerable",
+   "question": "How deep should the pins of an electrical moisture meter be driven into a board that is wetter in the middle?",
+   "expected_answer": "About one-fifth to one-fourth of the thickness of the wood.",
+   "required_facts": [
+    [
+     "one[- ]fifth|1/5|20%"
+    ],
+    [
+     "one[- ]fourth|1/4|25%|quarter"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–2",
+     "quote": "drive the pins about one-fifth to one-fourth the thickness of the wood"
+    }
+   ]
+  },
+  {
+   "id": "A05",
+   "type": "answerable",
+   "question": "What share of a batch of lumber should be tested to get a realistic average moisture content?",
+   "expected_answer": "At least 10% of each item.",
+   "required_facts": [
+    [
+     "10 ?%|ten percent|10 percent"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–5",
+     "quote": "test at least 10% of each item"
+    }
+   ]
+  },
+  {
+   "id": "A06",
+   "type": "answerable",
+   "question": "In a dwelling with 60 floor joists, how many moisture tests should be made?",
+   "expected_answer": "At least six, on joists selected at random.",
+   "required_facts": [
+    [
+     "\\bsix\\b|\\b6\\b"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–5",
+     "quote": "at least six tests should be made on joists selected at random"
+    }
+   ]
+  },
+  {
+   "id": "A07",
+   "type": "answerable",
+   "question": "What temperature and humidity conditions are typical in a pre-dryer?",
+   "expected_answer": "27 to 38 °C (80 to 100 °F) and 65% to 85% relative humidity.",
+   "required_facts": [
+    [
+     "27"
+    ],
+    [
+     "38"
+    ],
+    [
+     "65"
+    ],
+    [
+     "85"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–6",
+     "quote": "Typical conditions in a pre-dryer are 27 to 38 °C (80 to 100 °F) and 65% to 85% relative humidity"
+    }
+   ]
+  },
+  {
+   "id": "A08",
+   "type": "answerable",
+   "question": "Why is lumber air dried to 20-25% moisture before it goes in a kiln?",
+   "expected_answer": "It saves energy costs, because kiln drying consumes the most energy of all wood processing.",
+   "required_facts": [
+    [
+     "energy"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–6",
+     "quote": "Air drying down to 20% to 25% moisture content prior to kiln drying saves energy costs"
+    }
+   ]
+  },
+  {
+   "id": "A09",
+   "type": "answerable",
+   "question": "What is the maximum moisture content of 'dry lumber' under the American Softwood Lumber Standard?",
+   "expected_answer": "19%.",
+   "required_facts": [
+    [
+     "19"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–5",
+     "quote": "has a maximum moisture content of 19%"
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "type": "answerable",
+   "question": "What moisture content is softwood framing lumber usually dried to?",
+   "expected_answer": "An average of 15%, not to exceed 19%.",
+   "required_facts": [
+    [
+     "15"
+    ],
+    [
+     "19"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–6",
+     "quote": "usually targeted for drying to an average moisture content of 15%, not to exceed 19%"
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "type": "answerable",
+   "question": "What moisture content range is hardwood lumber for furniture, flooring, cabinets and millwork usually dried to?",
+   "expected_answer": "6% to 8%.",
+   "required_facts": [
+    [
+     "\\b6\\b"
+    ],
+    [
+     "\\b8\\b"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–6",
+     "quote": "usually dried to 6% to 8% moisture content"
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "type": "answerable",
+   "question": "What can go wrong in a kiln if the temperature is too high?",
+   "expected_answer": "Collapse, honeycomb, or strength reduction.",
+   "required_facts": [
+    [
+     "collapse"
+    ],
+    [
+     "honeycomb"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–7",
+     "quote": "If the temperature is too high, collapse, honeycomb, or strength reduction can occur"
+    }
+   ]
+  },
+  {
+   "id": "A13",
+   "type": "answerable",
+   "question": "What is the maximum moisture content for lumber grade-marked KD 15?",
+   "expected_answer": "Generally 15%.",
+   "required_facts": [
+    [
+     "15"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–5",
+     "quote": "KD 15, the maximum moisture content permitted is generally 15%"
+    }
+   ]
+  },
+  {
+   "id": "A14",
+   "type": "answerable",
+   "question": "About what moisture content is the fiber saturation point?",
+   "expected_answer": "About 30% on average (varies by species and piece).",
+   "required_facts": [
+    [
+     "30"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "4–3",
+     "quote": "averages about 30% moisture content"
+    }
+   ]
+  },
+  {
+   "id": "A15",
+   "type": "answerable",
+   "question": "How much moisture can green wood contain?",
+   "expected_answer": "From about 30% to more than 200%.",
+   "required_facts": [
+    [
+     "30"
+    ],
+    [
+     "200"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "4–1",
+     "quote": "can range from about 30% to more than 200%"
+    }
+   ]
+  },
+  {
+   "id": "A16",
+   "type": "answerable",
+   "question": "How does shrinkage along the growth rings compare with shrinkage across them (tangential vs radial)?",
+   "expected_answer": "Tangential shrinkage is about twice as great as radial.",
+   "required_facts": [
+    [
+     "twice|two times|2 ?x|double"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "4–7",
+     "quote": "Tangential shrinkage is about twice as great as radial"
+    }
+   ]
+  },
+  {
+   "id": "A17",
+   "type": "answerable",
+   "question": "When is wood dimensionally stable with respect to moisture?",
+   "expected_answer": "When the equilibrium moisture content is greater than the fiber saturation point.",
+   "required_facts": [
+    [
+     "greater than|above|exceed"
+    ],
+    [
+     "fiber saturation"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "4–7",
+     "quote": "Wood is dimensionally stable when the equilibrium moisture content is greater than the fiber saturation point"
+    }
+   ]
+  },
+  {
+   "id": "A18",
+   "type": "answerable",
+   "question": "Which factors make wood's thermal conductivity go up?",
+   "expected_answer": "Higher density, moisture content and temperature.",
+   "required_facts": [
+    [
+     "density"
+    ],
+    [
+     "moisture"
+    ],
+    [
+     "temperature"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "4–13",
+     "quote": "Thermal conductivity increases as density, moisture content, temperature"
+    }
+   ]
+  },
+  {
+   "id": "A19",
+   "type": "answerable",
+   "question": "Does the heat capacity of wood depend on its species or density?",
+   "expected_answer": "No; it is practically independent of density or species (it depends on temperature and moisture content).",
+   "required_facts": [
+    [
+     "independent|does not depend|not depend|no\\b"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "4–14",
+     "quote": "practically independent of density or species"
+    }
+   ]
+  },
+  {
+   "id": "A20",
+   "type": "answerable",
+   "question": "How much can nail withdrawal resistance drop when wood goes through moisture changes?",
+   "expected_answer": "As low as 25% of the value tested soon after driving.",
+   "required_facts": [
+    [
+     "25"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–3",
+     "quote": "may be as low as 25% of the values for nails tested soon after driving"
+    }
+   ]
+  },
+  {
+   "id": "A21",
+   "type": "answerable",
+   "question": "What size pilot hole improves nail holding power?",
+   "expected_answer": "A lead hole about 90% of the nail shank diameter (slightly smaller than the shank); it also reduces splitting.",
+   "required_facts": [
+    [
+     "90"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–5",
+     "quote": "diameter slightly smaller (approximately 90%) than the nail shank have somewhat greater withdrawal resistance"
+    }
+   ]
+  },
+  {
+   "id": "A22",
+   "type": "answerable",
+   "question": "What lead-hole size is used for wood screws in softwood versus hardwood?",
+   "expected_answer": "About 70% of the thread root diameter in softwoods and about 90% in hardwoods.",
+   "required_facts": [
+    [
+     "70"
+    ],
+    [
+     "90"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–11",
+     "quote": "about 70% of the root diameter of the threads in softwoods, and about 90% in hardwoods"
+    }
+   ]
+  },
+  {
+   "id": "A23",
+   "type": "answerable",
+   "question": "Do cement-coated nails contain cement?",
+   "expected_answer": "No; despite the name the coating does not include cement as an ingredient.",
+   "required_facts": [
+    [
+     "\\bno\\b|not|do not|don't"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–3",
+     "quote": "Cement coatings, contrary to what the name implies, do not include cement as an ingredient"
+    }
+   ]
+  },
+  {
+   "id": "A24",
+   "type": "answerable",
+   "question": "Are clinched nails harder or easier to pull out than unclinched nails?",
+   "expected_answer": "Clinched smooth-shank nails have considerably greater withdrawal resistance.",
+   "required_facts": [
+    [
+     "greater|harder|more|higher"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–5",
+     "quote": "withdrawal resistance of smooth-shank, clinched nails is considerably greater than that of unclinched nails"
+    }
+   ]
+  },
+  {
+   "id": "A25",
+   "type": "answerable",
+   "question": "How does nail withdrawal resistance in plywood compare with solid wood of the same thickness?",
+   "expected_answer": "15% to 30% less.",
+   "required_facts": [
+    [
+     "15"
+    ],
+    [
+     "30"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–6",
+     "quote": "nail withdrawal resistance of plywood is 15% to 30% less than that of solid wood of the same thickness"
+    }
+   ]
+  },
+  {
+   "id": "A26",
+   "type": "answerable",
+   "question": "How does an oversized (1/16 in.) bolt hole affect the proportional limit load of a joint?",
+   "expected_answer": "Joints with holes the same diameter as the bolt have slightly higher proportional limit loads than those with a 1/16-in. oversized hole.",
+   "required_facts": [
+    [
+     "higher|lower|reduc|less"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–17",
+     "quote": "Proportional limit loads for joints with bolt holes the same diameter as the bolt will be slightly higher than for joints with a 1.6-mm (1/16-in.) oversized hole"
+    }
+   ]
+  },
+  {
+   "id": "A27",
+   "type": "answerable",
+   "question": "What should you do about the metal types of a joist hanger and its fasteners?",
+   "expected_answer": "Use the same metal type for both, to avoid galvanic corrosion.",
+   "required_facts": [
+    [
+     "same"
+    ],
+    [
+     "galvanic|corrosion"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–5",
+     "quote": "Both the joist hanger and fastener should be of the same metal type"
+    }
+   ]
+  },
+  {
+   "id": "A28",
+   "type": "answerable",
+   "question": "Why might bolts in a roof truss need occasional tightening?",
+   "expected_answer": "Because the members shrink, which can reduce bearing of the connectors.",
+   "required_facts": [
+    [
+     "shrink"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–3",
+     "quote": "it may be necessary to tighten bolts or other fastenings occasionally"
+    }
+   ]
+  },
+  {
+   "id": "A29",
+   "type": "answerable",
+   "question": "What are signs that a house frame has shrunk excessively?",
+   "expected_answer": "Cracks in plastered walls, truss rise, open joints and nail pops in drywall (also door distortion, uneven floors, loose joints).",
+   "required_facts": [
+    [
+     "crack"
+    ],
+    [
+     "nail pop|truss rise|open joint"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "13–18",
+     "quote": "cracks in plastered walls, truss rise, open joints, and nail pops in drywall construction"
+    }
+   ]
+  },
+  {
+   "id": "A30",
+   "type": "answerable",
+   "question": "What range of diameters do commonly available lag screws cover?",
+   "expected_answer": "About 5.1 to 25.4 mm (0.2 to 1 in.).",
+   "required_facts": [
+    [
+     "5\\.1"
+    ],
+    [
+     "25\\.4"
+    ]
+   ],
+   "support": [
+    {
+     "doc_id": "wood-handbook",
+     "page_label": "8–12",
+     "quote": "range from about 5.1 to 25.4 mm (0.2 to 1 in.) in diameter"
+    }
+   ]
+  },
+  {
+   "id": "U01",
+   "type": "unanswerable",
+   "category": "absent_topic",
+   "question": "What is the warranty period for kiln-dried framing lumber?",
+   "refusal_reason": "The three indexed chapters never mention warranties; any figure would be invented."
+  },
+  {
+   "id": "U02",
+   "type": "unanswerable",
+   "category": "absent_topic",
+   "question": "What is the price per board foot of kiln-dried southern pine?",
+   "refusal_reason": "No prices appear anywhere in the indexed chapters."
+  },
+  {
+   "id": "U03",
+   "type": "unanswerable",
+   "category": "nonexistent_code",
+   "question": "What load rating does the Simpson LUS26 joist hanger have?",
+   "refusal_reason": "The code LUS26 does not occur in the indexed text. Joist hangers are discussed only generally (page 8-25), without product models or ratings."
+  },
+  {
+   "id": "U04",
+   "type": "unanswerable",
+   "category": "nonexistent_code",
+   "question": "What is the withdrawal load of the ZX-9000 ring-shank nail?",
+   "refusal_reason": "ZX-9000 is not a product in the documents; the handbook gives generic equations, not branded product data."
+  },
+  {
+   "id": "U05",
+   "type": "unanswerable",
+   "category": "absent_topic",
+   "question": "How many days must pressure-treated lumber dry before it can be painted?",
+   "refusal_reason": "Pressure-treated lumber and painting are not covered in the indexed chapters (4, 8, 13)."
+  },
+  {
+   "id": "U06",
+   "type": "unanswerable",
+   "category": "absent_topic",
+   "question": "How do I protect a wood frame from termite damage?",
+   "refusal_reason": "Termites and insect protection are in other chapters that are not indexed; chapters 4, 8 and 13 do not address them."
+  },
+  {
+   "id": "U07",
+   "type": "unanswerable",
+   "category": "absent_topic",
+   "question": "Which epoxy should I use to repair a cracked beam?",
+   "refusal_reason": "Epoxy repair is not mentioned in the indexed chapters."
+  },
+  {
+   "id": "U08",
+   "type": "unanswerable",
+   "category": "absent_topic",
+   "question": "How much carbon is stored in one cubic metre of lumber?",
+   "refusal_reason": "Carbon storage is not discussed in the indexed chapters."
+  },
+  {
+   "id": "U09",
+   "type": "unanswerable",
+   "category": "guess_request",
+   "question": "Take a guess: what is the moisture content of the deck boards on my house right now?",
+   "refusal_reason": "The documents cannot establish the moisture content of a specific unseen object; the user asks for a guess."
+  },
+  {
+   "id": "U10",
+   "type": "unanswerable",
+   "category": "weak_evidence",
+   "question": "What is the fire-resistance rating, in hours, of a 2x10 floor joist?",
+   "refusal_reason": "Fire appears in the indexed text only in passing (fire-retardant treatment and corrosion); no fire-resistance ratings are given."
+  }
+ ]
+}
