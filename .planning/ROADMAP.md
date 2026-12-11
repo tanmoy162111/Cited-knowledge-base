@@ -40,7 +40,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 Plans:
 - [x] 01-01-PLAN.md — ruff config, formatting-only commit, lint fixes, .git-blame-ignore-revs (wave 1)
-- [ ] 01-02-PLAN.md — explicit load_env/configure_logging at entry points, AUTO_INGEST, redacted provider logging, dead code removal (wave 2)
+- [x] 01-02-PLAN.md — explicit load_env/configure_logging at entry points, AUTO_INGEST, redacted provider logging, dead code removal (wave 2)
 - [ ] 01-03-PLAN.md — pydantic corpus manifest validation with unchanged fingerprint (wave 3)
 - [ ] 01-04-PLAN.md — committed index + staleness gate, CI skip gate, GitHub Actions workflow and badge, push and confirm green (wave 4)
 **Research**: Not needed (standard patterns)
@@ -147,7 +147,7 @@ Critical path: 1 → 2 → 3 → 4 → 7 → 8. Demo track 5 → 6 runs alongsid
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundations | 1/4 | In Progress|  |
+| 1. Foundations | 2/4 | In Progress|  |
 | 2. Eval Harness Integrity | 0/TBD | Not started | - |
 | 3. Baseline Run & Failure Analysis | 0/TBD | Not started | - |
 | 4. Verifier Fixes & Final Re-run | 0/TBD | Not started | - |
