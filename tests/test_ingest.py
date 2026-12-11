@@ -4,7 +4,7 @@ import json
 import pytest
 
 from conftest import PAGES, make_pdf, write_corpus
-from kb.ingest import IngestError, index_is_current, ingest, load_chunks, parse_toc
+from kb.ingest import IngestError, index_is_current, ingest, load_chunks, load_corpus, parse_toc
 
 DASH = "–"
 
@@ -103,3 +103,88 @@ def test_empty_pages_are_warned_not_hidden(tmp_path, settings):
     corpus = write_corpus(tmp_path, pages=pages)
     r = ingest(dataclasses.replace(settings, corpus_path=corpus))
     assert any("no chunks" in w or "little text" in w for w in r.warnings)
+
+
+# ---------------------------------------------------------------- manifest validation (FND-05)
+
+
+def _edit_manifest(settings, edit):
+    data = json.loads(settings.corpus_path.read_text())
+    edit(data)
+    settings.corpus_path.write_text(json.dumps(data))
+    return settings.corpus_path
+
+
+def test_load_corpus_returns_raw_dict(settings):
+    assert load_corpus(settings.corpus_path) == json.loads(settings.corpus_path.read_text())
+
+
+def test_manifest_missing_top_level_field(settings):
+    path = _edit_manifest(settings, lambda d: d.pop("collection_name"))
+    with pytest.raises(IngestError, match="collection_name"):
+        load_corpus(path)
+
+
+def test_manifest_missing_document_title_names_the_path(settings):
+    path = _edit_manifest(settings, lambda d: d["documents"][0].pop("title"))
+    with pytest.raises(IngestError, match=r"documents\.0\.title.*missing"):
+        load_corpus(path)
+
+
+def test_manifest_missing_section_page(settings):
+    path = _edit_manifest(settings, lambda d: d["documents"][0]["sections"][0].pop("first_pdf_page"))
+    with pytest.raises(IngestError, match="first_pdf_page"):
+        load_corpus(path)
+
+
+@pytest.mark.parametrize("field", ["source_url", "download_url"])
+@pytest.mark.parametrize("url", ["ftp://example.invalid/x", "javascript:alert(1)", "file:///etc/passwd", "https://"])
+def test_manifest_rejects_non_http_urls(settings, field, url):
+    path = _edit_manifest(settings, lambda d: d["documents"][0].__setitem__(field, url))
+    with pytest.raises(IngestError, match=rf"{field}.*http"):
+        load_corpus(path)
+
+
+def test_manifest_rejects_string_page_numbers(settings):
+    path = _edit_manifest(settings, lambda d: d["documents"][0]["sections"][0].__setitem__("first_pdf_page", "1"))
+    with pytest.raises(IngestError):
+        load_corpus(path)
+
+
+def test_manifest_rejects_reversed_page_range(settings):
+    def edit(d):
+        d["documents"][0]["sections"][0].update(first_pdf_page=3, last_pdf_page=1)
+
+    with pytest.raises(IngestError):
+        load_corpus(_edit_manifest(settings, edit))
+
+
+@pytest.mark.parametrize("bad", ["abc", "A" * 64, "a" * 63])
+def test_manifest_rejects_bad_sha256(settings, bad):
+    path = _edit_manifest(settings, lambda d: d["documents"][0].__setitem__("sha256", bad))
+    with pytest.raises(IngestError, match="sha256"):
+        load_corpus(path)
+
+
+def test_manifest_rejects_empty_documents(settings):
+    path = _edit_manifest(settings, lambda d: d.__setitem__("documents", []))
+    with pytest.raises(IngestError):
+        load_corpus(path)
+
+
+def test_manifest_allows_extra_document_fields(settings):
+    path = _edit_manifest(settings, lambda d: d["documents"][0].__setitem__("short_title", "Widgets"))
+    assert load_corpus(path)["documents"][0]["short_title"] == "Widgets"
+
+
+def test_manifest_invalid_json(settings):
+    settings.corpus_path.write_text("{not json")
+    with pytest.raises(IngestError, match="not valid JSON"):
+        load_corpus(settings.corpus_path)
+
+
+def test_ingest_with_invalid_manifest_writes_no_index(settings):
+    _edit_manifest(settings, lambda d: d["documents"][0].pop("title"))
+    with pytest.raises(IngestError):
+        ingest(settings)
+    assert not settings.index_dir.exists()
