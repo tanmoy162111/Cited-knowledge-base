@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from kb.llm import AnthropicProvider, LLMResult, OllamaProvider, ProviderError, make_provider
+from kb.llm import AnthropicProvider, OllamaProvider, ProviderError, make_provider
 from kb.security import DailyCap, InvalidQuestion, RateLimiter, redact, validate_question
 
 
@@ -90,7 +90,9 @@ def test_daily_cap_persists_and_resets(tmp_path):
     day = ["2026-01-01"]
     from datetime import date
 
-    today = lambda: date.fromisoformat(day[0])
+    def today():
+        return date.fromisoformat(day[0])
+
     cap = DailyCap(2, tmp_path / "u.json", today)
     assert cap.try_consume() and cap.try_consume() and not cap.try_consume()
     assert not DailyCap(2, tmp_path / "u.json", today).try_consume()  # a restart does not reset the cap

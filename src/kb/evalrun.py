@@ -7,10 +7,7 @@ import json
 import re
 import statistics
 import sys
-import time
-from dataclasses import asdict
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 
 from .answer import Answerer, AnswerResult, quote_in_text
 from .config import ROOT, Settings
@@ -82,7 +79,10 @@ def classify(rec: dict, res: AnswerResult, chunk_text: dict[tuple[str, str], str
 def summarise(rows: list[dict]) -> dict:
     ans = [r for r in rows if r["type"] == "answerable"]
     una = [r for r in rows if r["type"] == "unanswerable"]
-    c = lambda xs, f: sum(1 for x in xs if f(x))
+
+    def c(xs, f):
+        return sum(1 for x in xs if f(x))
+
     lat = [r["latency_s"] for r in rows if r["status"] != "error" or r["latency_s"]]
     toks_in = [r["input_tokens"] for r in rows if r["input_tokens"] is not None]
     toks_out = [r["output_tokens"] for r in rows if r["output_tokens"] is not None]
@@ -122,7 +122,7 @@ def pct(n: int, d: int) -> str:
 
 def render_markdown(meta: dict, s: dict, rows: list[dict]) -> str:
     L = [
-        f"# Evaluation report",
+        "# Evaluation report",
         "",
         f"- Run at (UTC): {meta['run_at']}",
         f"- Provider / model: **{meta['provider']} / {meta['model']}**",
@@ -224,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     summary = summarise(rows)
     meta = {
-        "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "run_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S"),
         "provider": provider.name,
         "model": provider.model,
         "test_double": provider.is_test_double,
@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         "index_chunks": len(chunks),
     }
     RESULTS.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + (f"-{args.tag}" if args.tag else "")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + (f"-{args.tag}" if args.tag else "")
     (RESULTS / f"run-{stamp}.json").write_text(
         json.dumps({"meta": meta, "summary": summary, "rows": rows}, indent=1, ensure_ascii=False)
     )

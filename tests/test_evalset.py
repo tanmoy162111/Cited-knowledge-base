@@ -2,11 +2,11 @@ import copy
 
 import pytest
 
+from kb.answer import AnswerResult, Citation
 from kb.config import Settings
 from kb.evalrun import classify, facts_match, summarise
-from kb.answer import AnswerResult, Citation
 from kb.evalset import load_dataset, validate_dataset
-from kb.ingest import load_chunks, index_is_current
+from kb.ingest import index_is_current, load_chunks
 
 SETTINGS = Settings.from_env()
 needs_index = pytest.mark.skipif(
@@ -83,7 +83,10 @@ def test_classification_of_answerable_outcomes():
         "support": [{"doc_id": "d", "page_label": "1–1", "quote": "abc def ghi jkl"}],
     }
     text = {("d", "1–1"): "abc def ghi jkl mno"}
-    cite = lambda p: Citation(1, "S1", "d", "t", p, 1, "s", "abc def ghi jkl", "abc def ghi jkl mno", "")
+
+    def cite(p):
+        return Citation(1, "S1", "d", "t", p, 1, "s", "abc def ghi jkl", "abc def ghi jkl mno", "")
+
     assert (
         classify(rec, _res("answered", "verified", "12 hours", [cite("1–1")], ["d:1–1:0"]), text)["outcome"]
         == "correct"

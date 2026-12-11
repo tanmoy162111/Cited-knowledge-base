@@ -5,9 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .config import ROOT, Settings
+from .config import Settings
 from .index import Hit, HybridIndex, load_synonyms
-from .ingest import IngestError, ingest, index_is_current, load_chunks
+from .ingest import IngestError, index_is_current, ingest, load_chunks
 
 # Evidence thresholds. They are deliberately lenient: the point of this gate is to skip the model for
 # queries with essentially no lexical or semantic link to the documents; the model plus the
@@ -27,7 +27,6 @@ class Retrieval:
 def evidence_status(hits: list[Hit]) -> str:
     if not hits:
         return "no_evidence"
-    best = hits[0]
     strong = any(h.bm25_norm >= MIN_BM25_NORM and h.coverage >= 0.34 for h in hits) or any(
         h.semantic >= MIN_SEMANTIC and h.coverage >= 0.34 for h in hits
     )

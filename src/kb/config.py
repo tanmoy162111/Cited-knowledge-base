@@ -50,7 +50,7 @@ class Settings:
     top_k: int
 
     @staticmethod
-    def from_env() -> "Settings":
+    def from_env() -> Settings:
         e = os.environ.get
         return Settings(
             corpus_path=Path(e("CORPUS_PATH", ROOT / "data" / "corpus.json")),

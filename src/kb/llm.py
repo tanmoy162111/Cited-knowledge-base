@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Protocol
+from typing import Protocol
 
 import httpx
 
@@ -170,8 +171,9 @@ class FakeProvider:
             return '{"answerable": false, "answer": "", "citations": []}'
         quote = m.group(1)[:120]
         return (
-            '{"answerable": true, "answer": "TEST MODE (not a real model): [S1]", "citations": [{"source": "S1", "quote": %s}]}'
-            % __import__("json").dumps(quote)
+            '{"answerable": true, "answer": "TEST MODE (not a real model): [S1]", "citations": [{"source": "S1", "quote": '
+            + __import__("json").dumps(quote)
+            + "}]}"
         )
 
     def generate(self, system: str, user: str) -> LLMResult:

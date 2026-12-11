@@ -15,11 +15,14 @@ def client_for(settings, make_answerer, responder, **over):
     return TestClient(app, raise_server_exceptions=False), fake
 
 
-GOOD = lambda s, u: answer_json(
-    True,
-    "Dried at 40 to 45 degrees for 6 hours [S1].",
-    [{"source": "S1", "quote": "must be dried at 40 to 45 degrees for 6 hours"}],
-)
+def GOOD(s, u):
+    return answer_json(
+        True,
+        "Dried at 40 to 45 degrees for 6 hours [S1].",
+        [{"source": "S1", "quote": "must be dried at 40 to 45 degrees for 6 hours"}],
+    )
+
+
 Q = {"question": "At what temperature must widgets be dried before assembly?"}
 
 
