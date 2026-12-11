@@ -1,0 +1,450 @@
+{
+  "fingerprint": "ace8aed105be51c28e3e20e4ad4d781de3e6f411c6f289caed96d3949ca151bd",
+  "chunker_version": "1",
+  "collection_name": "USDA Wood Handbook: moisture, fastenings and drying",
+  "report": {
+    "documents": 1,
+    "pages_expected": 71,
+    "pages_extracted": 71,
+    "chunks": 384,
+    "warnings": [
+      "wood-handbook pdf page 115 (4\u201321): no chunks (reference list or blank page skipped on purpose)",
+      "wood-handbook pdf page 116 (4\u201322): no chunks (reference list or blank page skipped on purpose)",
+      "wood-handbook pdf page 231 (8\u201327): no chunks (reference list or blank page skipped on purpose)",
+      "wood-handbook pdf page 232 (8\u201328): no chunks (reference list or blank page skipped on purpose)",
+      "wood-handbook pdf page 343 (13\u201321): no chunks (reference list or blank page skipped on purpose)"
+    ],
+    "errors": [],
+    "source_sha256": {
+      "wood-handbook": "f0b488c5637614d8e69a07abf796f9e32d7a8df956ee75ab5cc5f64f3bd5ee6f"
+    }
+  },
+  "pages": [
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 95,
+      "label": "4\u20131",
+      "chunks": 3
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 96,
+      "label": "4\u20132",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 97,
+      "label": "4\u20133",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 98,
+      "label": "4\u20134",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 99,
+      "label": "4\u20135",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 100,
+      "label": "4\u20136",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 101,
+      "label": "4\u20137",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 102,
+      "label": "4\u20138",
+      "chunks": 3
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 103,
+      "label": "4\u20139",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 104,
+      "label": "4\u201310",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 105,
+      "label": "4\u201311",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 106,
+      "label": "4\u201312",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 107,
+      "label": "4\u201313",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 108,
+      "label": "4\u201314",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 109,
+      "label": "4\u201315",
+      "chunks": 3
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 110,
+      "label": "4\u201316",
+      "chunks": 3
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 111,
+      "label": "4\u201317",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 112,
+      "label": "4\u201318",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 113,
+      "label": "4\u201319",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 114,
+      "label": "4\u201320",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 115,
+      "label": "4\u201321",
+      "chunks": 0
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 116,
+      "label": "4\u201322",
+      "chunks": 0
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 205,
+      "label": "8\u20131",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 206,
+      "label": "8\u20132",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 207,
+      "label": "8\u20133",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 208,
+      "label": "8\u20134",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 209,
+      "label": "8\u20135",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 210,
+      "label": "8\u20136",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 211,
+      "label": "8\u20137",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 212,
+      "label": "8\u20138",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 213,
+      "label": "8\u20139",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 214,
+      "label": "8\u201310",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 215,
+      "label": "8\u201311",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 216,
+      "label": "8\u201312",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 217,
+      "label": "8\u201313",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 218,
+      "label": "8\u201314",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 219,
+      "label": "8\u201315",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 220,
+      "label": "8\u201316",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 221,
+      "label": "8\u201317",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 222,
+      "label": "8\u201318",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 223,
+      "label": "8\u201319",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 224,
+      "label": "8\u201320",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 225,
+      "label": "8\u201321",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 226,
+      "label": "8\u201322",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 227,
+      "label": "8\u201323",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 228,
+      "label": "8\u201324",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 229,
+      "label": "8\u201325",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 230,
+      "label": "8\u201326",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 231,
+      "label": "8\u201327",
+      "chunks": 0
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 232,
+      "label": "8\u201328",
+      "chunks": 0
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 323,
+      "label": "13\u20131",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 324,
+      "label": "13\u20132",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 325,
+      "label": "13\u20133",
+      "chunks": 9
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 326,
+      "label": "13\u20134",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 327,
+      "label": "13\u20135",
+      "chunks": 6
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 328,
+      "label": "13\u20136",
+      "chunks": 9
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 329,
+      "label": "13\u20137",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 330,
+      "label": "13\u20138",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 331,
+      "label": "13\u20139",
+      "chunks": 1
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 332,
+      "label": "13\u201310",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 333,
+      "label": "13\u201311",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 334,
+      "label": "13\u201312",
+      "chunks": 2
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 335,
+      "label": "13\u201313",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 336,
+      "label": "13\u201314",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 337,
+      "label": "13\u201315",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 338,
+      "label": "13\u201316",
+      "chunks": 7
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 339,
+      "label": "13\u201317",
+      "chunks": 5
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 340,
+      "label": "13\u201318",
+      "chunks": 8
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 341,
+      "label": "13\u201319",
+      "chunks": 10
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 342,
+      "label": "13\u201320",
+      "chunks": 4
+    },
+    {
+      "doc_id": "wood-handbook",
+      "pdf_page": 343,
+      "label": "13\u201321",
+      "chunks": 0
+    }
+  ]
+}

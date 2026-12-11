@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 .env
 data/raw/*.pdf
-data/index/
 data/usage.json
 eval/results/*.tmp
 *.pyc
