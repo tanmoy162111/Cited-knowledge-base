@@ -9,12 +9,12 @@ Requirements for this milestone (prototype → finished portfolio piece). Each m
 
 ### Foundations (FND)
 
-- [ ] **FND-01**: Repo has a ruff lint + format config, and the codebase is reformatted in a single formatting-only commit
+- [x] **FND-01**: Repo has a ruff lint + format config, and the codebase is reformatted in a single formatting-only commit
 - [ ] **FND-02**: Every push and PR runs GitHub Actions CI (uv, poppler-utils, ruff check, ruff format --check, `pytest -rs`); a CI badge is shown in the README
 - [ ] **FND-03**: The prebuilt index (`data/index/chunks.jsonl`, `meta.json`) is committed, and CI fails (not skips) when the committed index is stale relative to `corpus.json`/`CHUNKER_VERSION`
 - [ ] **FND-04**: `.env` is loaded explicitly at entry points only (no import-time env mutation), and `Settings.from_env()` has no side effects
 - [ ] **FND-05**: The corpus manifest is validated with a pydantic model in `load_corpus`; a missing field raises a clear `IngestError`, non-http(s) URLs are rejected, and the corpus fingerprint is unchanged (test)
-- [ ] **FND-06**: Dead parameters and state are removed or implemented (`ingest(force)`, `state["retriever"]`, unused `best`), and logging is configured with provider error details passed through `redact`
+- [x] **FND-06**: Dead parameters and state are removed or implemented (`ingest(force)`, `state["retriever"]`, unused `best`), and logging is configured with provider error details passed through `redact`
 - [ ] **FND-07**: An `AUTO_INGEST` setting controls whether the app may ingest at startup (off in production)
 
 ### Eval Harness (EVH)
@@ -125,12 +125,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FND-01 | Phase 1 | Pending |
+| FND-01 | Phase 1 | Complete |
 | FND-02 | Phase 1 | Pending |
 | FND-03 | Phase 1 | Pending |
 | FND-04 | Phase 1 | Pending |
 | FND-05 | Phase 1 | Pending |
-| FND-06 | Phase 1 | Pending |
+| FND-06 | Phase 1 | Complete |
 | FND-07 | Phase 1 | Pending |
 | EVH-01 | Phase 2 | Pending |
 | EVH-02 | Phase 2 | Pending |
