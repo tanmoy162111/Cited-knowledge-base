@@ -37,7 +37,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A malformed corpus manifest (a missing field or a non-http(s) URL) raises a clear `IngestError`, while the corpus fingerprint of the real manifest is unchanged (test)
   4. Importing `kb` or calling `Settings.from_env()` changes no environment state; `.env` is loaded only at entry points, and with `AUTO_INGEST=0` the app starts without ever attempting ingestion
   5. Dead parameters and state (`ingest(force)`, `state["retriever"]`, `best`) are gone or implemented, and provider errors appear in configured logs only after passing through `redact`
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 01-01-PLAN.md — ruff config, formatting-only commit, lint fixes, .git-blame-ignore-revs (wave 1)
+- [ ] 01-02-PLAN.md — explicit load_env/configure_logging at entry points, AUTO_INGEST, redacted provider logging, dead code removal (wave 2)
+- [ ] 01-03-PLAN.md — pydantic corpus manifest validation with unchanged fingerprint (wave 3)
+- [ ] 01-04-PLAN.md — committed index + staleness gate, CI skip gate, GitHub Actions workflow and badge, push and confirm green (wave 4)
 **Research**: Not needed (standard patterns)
 
 ### Phase 2: Eval Harness Integrity
@@ -142,7 +147,7 @@ Critical path: 1 → 2 → 3 → 4 → 7 → 8. Demo track 5 → 6 runs alongsid
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundations | 0/TBD | Not started | - |
+| 1. Foundations | 0/4 | Planned | - |
 | 2. Eval Harness Integrity | 0/TBD | Not started | - |
 | 3. Baseline Run & Failure Analysis | 0/TBD | Not started | - |
 | 4. Verifier Fixes & Final Re-run | 0/TBD | Not started | - |
