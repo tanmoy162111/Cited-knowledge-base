@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import logging
 import textwrap
 from pathlib import Path
 
@@ -111,6 +112,17 @@ def write_corpus(tmp: Path, pages=PAGES, sha: str | None = None, filename="fixtu
     return path
 
 
+@pytest.fixture(autouse=True)
+def _hermetic_env(monkeypatch, tmp_path_factory):
+    """Keep a developer .env out of tests and stop kb logging handlers leaking between tests."""
+    monkeypatch.setattr("kb.config.DOTENV_PATH", tmp_path_factory.mktemp("noenv") / "missing.env")
+    yield
+    kb_log = logging.getLogger("kb")
+    for h in [h for h in kb_log.handlers if h.name == "kb-default"]:
+        kb_log.removeHandler(h)
+    kb_log.setLevel(logging.NOTSET)
+
+
 @pytest.fixture
 def settings(tmp_path) -> Settings:
     corpus = write_corpus(tmp_path)
@@ -123,6 +135,8 @@ def settings(tmp_path) -> Settings:
         rate_limit_per_minute=100,
         daily_request_cap=1000,
         anthropic_api_key="",
+        auto_ingest=True,
+        log_level="INFO",
     )
 
 

@@ -1,15 +1,22 @@
-"""Settings read from environment variables (and an optional .env file)."""
+"""Settings read from environment variables. A .env file is loaded only by entry points via load_env()."""
 
 from __future__ import annotations
 
+import logging
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def _load_dotenv(path: Path) -> None:
+DOTENV_PATH = ROOT / ".env"
+
+
+def load_env(path: Path | None = None) -> None:
+    """Load KEY=VALUE lines from a .env file into os.environ without overriding existing values."""
+    path = path if path is not None else DOTENV_PATH
     if not path.exists():
         return
     for line in path.read_text().splitlines():
@@ -20,7 +27,26 @@ def _load_dotenv(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-_load_dotenv(ROOT / ".env")
+def configure_logging(level: str = "INFO") -> None:
+    """Attach one stderr handler to the "kb" logger only; never touches the root logger."""
+    resolved = logging.getLevelNamesMapping().get(str(level).strip().upper(), logging.INFO)
+    log = logging.getLogger("kb")
+    log.setLevel(resolved)
+    if any(h.name == "kb-default" for h in log.handlers):
+        return
+    handler = logging.StreamHandler(sys.stderr)
+    handler.name = "kb-default"
+    handler.setFormatter(logging.Formatter("%(asctime)s level=%(levelname)s logger=%(name)s %(message)s"))
+    log.addHandler(handler)
+
+
+def _bool(name: str, default: bool) -> bool:
+    raw = os.environ.get(name, "").strip().lower()
+    if raw in ("1", "true", "yes", "on"):
+        return True
+    if raw in ("0", "false", "no", "off"):
+        return False
+    return default
 
 
 def _float_or_none(name: str) -> float | None:
@@ -48,6 +74,8 @@ class Settings:
     rate_limit_per_minute: int
     daily_request_cap: int
     top_k: int
+    auto_ingest: bool  # may the app/CLI rebuild a missing or stale index (D-09; set 0 in production)
+    log_level: str  # logging level name for the kb logger
 
     @staticmethod
     def from_env() -> Settings:
@@ -68,4 +96,6 @@ class Settings:
             rate_limit_per_minute=int(e("RATE_LIMIT_PER_MINUTE", "10")),
             daily_request_cap=int(e("DAILY_REQUEST_CAP", "200")),
             top_k=int(e("TOP_K", "5")),
+            auto_ingest=_bool("AUTO_INGEST", True),
+            log_level=(e("LOG_LEVEL", "INFO").strip().upper() or "INFO"),
         )
