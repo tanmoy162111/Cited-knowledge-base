@@ -1,5 +1,7 @@
 # Sourcebook: a cited-answer knowledge assistant
 
+[![CI](https://github.com/tanmoy162111/Cited-knowledge-base/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmoy162111/Cited-knowledge-base/actions/workflows/ci.yml)
+
 > **Status: Concept / Prototype.** Built for the Beyond AI portfolio. Not a production system, not deployed, no customers.
 
 **Promise:** answers grounded in real documents, with sources you can verify. If the documents do not contain the answer, the assistant says so.
@@ -60,7 +62,7 @@ With no model reachable, or a missing API key, the app still starts and shows a 
 1. `corpus.json` lists each document, its checksum, licence notes and the page ranges to index.
 2. `pdftotext` extracts each page. The page label (for example `13–2`) is computed from the chapter start and **verified against the number printed on the page**.
 3. Running headers/footers are removed; headings come from each chapter's own contents list; text is split into chunks of up to about 900 characters that never cross a page boundary.
-4. Chunks go to `data/index/chunks.jsonl` with a fingerprint of the manifest and chunker version. Re-running ingestion is repeatable (same ids, no duplicates). The app rebuilds the index automatically if the fingerprint is stale; a changed source file fails the checksum check instead of being silently re-indexed.
+4. Chunks go to `data/index/chunks.jsonl` with a fingerprint of the manifest and chunker version. Re-running ingestion is repeatable (same ids, no duplicates). The prebuilt index is committed in `data/index`. With `AUTO_INGEST=1` (the default, for local development) the app rebuilds a stale index; with `AUTO_INGEST=0` (production) it never ingests and shows the "run kb.cli ingest" setup message. CI fails if the committed index is stale. a changed source file fails the checksum check instead of being silently re-indexed.
 5. Failures (missing/empty/oversized/unsupported file, wrong page count, label mismatch) stop ingestion with a clear error. Skipped reference-list pages are reported as warnings.
 
 ## Citations and refusals
@@ -71,7 +73,10 @@ An answer is shown only if the model returns citations that pass all of: source 
 
 ```bash
 uv run pytest -q
+uv run ruff check && uv run ruff format --check
 ```
+
+`CI=1 uv run pytest -rs` turns skipped tests into failures, as CI does.
 
 Unit tests use a synthetic fixture PDF and a mocked model; they never call a real model and cost nothing. Tests that need the real index are skipped (with a reason) if it has not been built.
 

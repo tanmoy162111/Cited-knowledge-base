@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from ci_gate import pytest_runtest_makereport  # noqa: F401  (re-exported so pytest registers the CI skip gate)
 from kb.answer import Answerer
 from kb.config import Settings
 from kb.index import HybridIndex, load_synonyms
