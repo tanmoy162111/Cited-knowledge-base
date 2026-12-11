@@ -4,7 +4,8 @@ import json
 import pytest
 
 from conftest import PAGES, make_pdf, write_corpus
-from kb.ingest import IngestError, index_is_current, ingest, load_chunks, load_corpus, parse_toc
+from kb.config import ROOT, Settings
+from kb.ingest import IngestError, corpus_fingerprint, index_is_current, ingest, load_chunks, load_corpus, parse_toc
 
 DASH = "–"
 
@@ -188,3 +189,18 @@ def test_ingest_with_invalid_manifest_writes_no_index(settings):
     with pytest.raises(IngestError):
         ingest(settings)
     assert not settings.index_dir.exists()
+
+
+# Pinned in Phase 1 (FND-05); update only together with a rebuilt and committed data/index.
+REAL_CORPUS_FINGERPRINT = "ace8aed105be51c28e3e20e4ad4d781de3e6f411c6f289caed96d3949ca151bd"
+
+
+def test_real_manifest_validates_and_fingerprint_is_unchanged():
+    real = dataclasses.replace(
+        Settings.from_env(), corpus_path=ROOT / "data" / "corpus.json", index_dir=ROOT / "data" / "index"
+    )
+    raw = json.loads((ROOT / "data" / "corpus.json").read_text())
+    assert load_corpus(real.corpus_path) == raw
+    assert corpus_fingerprint(real) == REAL_CORPUS_FINGERPRINT, (
+        "fingerprint changed: load_corpus altered the hashed manifest, or the manifest/CHUNKER_VERSION changed"
+    )
