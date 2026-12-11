@@ -11,10 +11,11 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .config import ROOT, Settings
+from .config import ROOT, Settings, configure_logging, load_env
 
 CHUNKER_VERSION = "1"
 MAX_CHUNK_CHARS = 900
@@ -226,7 +227,7 @@ def chunk_page(
     return chunks, heading
 
 
-def ingest(settings: Settings, force: bool = False) -> IngestReport:
+def ingest(settings: Settings) -> IngestReport:
     """Extract, chunk and write the index files. Raises IngestError rather than half-succeeding."""
     corpus = load_corpus(settings.corpus_path)
     report = IngestReport()
@@ -357,11 +358,18 @@ def load_chunks(settings: Settings) -> list[Chunk]:
     return [Chunk(**json.loads(line)) for line in path.read_text().splitlines() if line.strip()]
 
 
-def main() -> None:  # pragma: no cover - thin CLI
+def main(argv: list[str] | None = None) -> int:  # pragma: no cover - thin CLI
+    load_env()
     s = Settings.from_env()
-    r = ingest(s, force=True)
+    configure_logging(s.log_level)
+    try:
+        r = ingest(s)
+    except IngestError as exc:
+        print(f"INGEST FAILED: {exc}", file=sys.stderr)
+        return 1
     print(json.dumps(asdict(r), indent=2))
+    return 0
 
 
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    raise SystemExit(main())

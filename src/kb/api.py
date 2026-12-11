@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .answer import Answerer
-from .config import Settings
+from .config import Settings, configure_logging, load_env
 from .ingest import IngestError, load_corpus
 from .llm import ProviderError, make_provider
 from .retrieve import load_retriever
@@ -48,16 +48,17 @@ def create_app(settings: Settings | None = None, answerer: Answerer | None = Non
 
     if state["answerer"] is None:
         try:
-            retriever = load_retriever(s)
+            retriever = load_retriever(s, auto_ingest=s.auto_ingest)
         except IngestError as exc:
             state["startup_error"] = str(exc)
+            log.error("startup_index_unavailable msg=%s", redact(str(exc))[:200])
             retriever = None
         if retriever is not None:
             try:
                 state["answerer"] = Answerer(retriever, make_provider(s), docs)
             except ProviderError as exc:
                 state["provider_error"] = exc
-                state["retriever"] = retriever
+                log.warning("provider_setup_failed code=%s detail=%s", exc.code, redact(exc.detail)[:200])
 
     @app.middleware("http")
     async def headers(request: Request, call_next):
@@ -184,4 +185,7 @@ def create_app(settings: Settings | None = None, answerer: Answerer | None = Non
 
 
 def app_factory() -> FastAPI:  # uvicorn --factory kb.api:app_factory
-    return create_app()
+    load_env()
+    s = Settings.from_env()
+    configure_logging(s.log_level)
+    return create_app(s)

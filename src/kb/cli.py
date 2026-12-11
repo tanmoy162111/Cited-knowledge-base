@@ -6,17 +6,19 @@ import json
 import sys
 from dataclasses import asdict
 
-from .config import Settings
+from .config import Settings, configure_logging, load_env
 from .ingest import IngestError, index_is_current, ingest
 
 
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
+    load_env()
     settings = Settings.from_env()
+    configure_logging(settings.log_level)
     cmd = args[0] if args else "status"
     if cmd == "ingest":
         try:
-            report = ingest(settings, force=True)
+            report = ingest(settings)
         except IngestError as exc:
             print(f"INGEST FAILED: {exc}", file=sys.stderr)
             return 1

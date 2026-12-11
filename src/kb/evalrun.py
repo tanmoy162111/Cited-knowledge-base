@@ -10,7 +10,7 @@ import sys
 from datetime import UTC, datetime
 
 from .answer import Answerer, AnswerResult, quote_in_text
-from .config import ROOT, Settings
+from .config import ROOT, Settings, configure_logging, load_env
 from .evalset import load_dataset, validate_dataset
 from .ingest import load_chunks, load_corpus
 from .llm import make_provider
@@ -191,7 +191,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--yes", action="store_true", help="confirm a run against a paid hosted provider")
     ap.add_argument("--tag", default="", help="suffix for result file names")
     args = ap.parse_args(argv)
+    load_env()
     s = Settings.from_env()
+    configure_logging(s.log_level)
     chunks = load_chunks(s)
     questions = load_dataset()
     problems = validate_dataset(questions, chunks)
@@ -207,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     corpus = load_corpus(s.corpus_path)
     docs = {d["id"]: d for d in corpus["documents"]}
-    retriever = load_retriever(s)
+    retriever = load_retriever(s, auto_ingest=s.auto_ingest)
     answerer = Answerer(retriever, provider, docs)
     chunk_text: dict[tuple[str, str], str] = {}
     for c in chunks:

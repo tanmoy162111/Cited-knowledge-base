@@ -1,5 +1,6 @@
 import dataclasses
 import json
+import logging
 
 import pytest
 from fastapi.testclient import TestClient
@@ -118,3 +119,38 @@ def test_ui_page_is_served_with_accessibility_basics(settings, make_answerer):
 def test_openapi_and_docs_not_exposed(settings, make_answerer):
     c, _ = client_for(settings, make_answerer, GOOD)
     assert c.get("/openapi.json").status_code == 404 and c.get("/docs").status_code == 404
+
+
+def test_auto_ingest_off_never_ingests(settings, monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("ingest must not run when AUTO_INGEST=0")
+
+    monkeypatch.setattr("kb.retrieve.ingest", boom)
+    s = dataclasses.replace(settings, auto_ingest=False)
+    c = TestClient(create_app(s), raise_server_exceptions=False)
+    assert c.get("/api/health").json() == {"ok": False}
+    r = c.post("/api/ask", json=Q)
+    assert r.status_code == 503 and r.json()["reason"] == "index_unavailable"
+    assert not s.index_dir.exists()
+
+
+def test_auto_ingest_on_builds_missing_index(settings):
+    c = TestClient(create_app(settings), raise_server_exceptions=False)
+    assert c.get("/api/health").json() == {"ok": True}
+    assert (settings.index_dir / "meta.json").exists()
+
+
+def test_provider_setup_error_detail_is_redacted_in_logs(settings, chunks, monkeypatch, caplog):
+    def boom(s):
+        raise ProviderError(
+            "provider_unavailable", "Model unavailable.", detail="upstream said x-api-key: sk-ant-SECRET-VALUE-12345"
+        )
+
+    monkeypatch.setattr("kb.api.make_provider", boom)
+    caplog.set_level(logging.DEBUG, logger="kb")
+    c = TestClient(create_app(settings), raise_server_exceptions=False)
+    assert "provider_setup_failed" in caplog.text
+    assert "sk-ant-SECRET-VALUE-12345" not in caplog.text
+    assert "[redacted]" in caplog.text
+    r = c.post("/api/ask", json=Q)
+    assert r.status_code == 503 and r.json()["reason"] == "provider_unavailable"
