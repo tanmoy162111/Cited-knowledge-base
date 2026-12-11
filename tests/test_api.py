@@ -15,7 +15,11 @@ def client_for(settings, make_answerer, responder, **over):
     return TestClient(app, raise_server_exceptions=False), fake
 
 
-GOOD = lambda s, u: answer_json(True, "Dried at 40 to 45 degrees for 6 hours [S1].", [{"source": "S1", "quote": "must be dried at 40 to 45 degrees for 6 hours"}])
+GOOD = lambda s, u: answer_json(
+    True,
+    "Dried at 40 to 45 degrees for 6 hours [S1].",
+    [{"source": "S1", "quote": "must be dried at 40 to 45 degrees for 6 hours"}],
+)
 Q = {"question": "At what temperature must widgets be dried before assembly?"}
 
 
@@ -61,7 +65,11 @@ def test_daily_cap_blocks_before_model_is_called(settings, make_answerer):
 
 
 def test_provider_error_is_503_with_friendly_message(settings, make_answerer):
-    c, _ = client_for(settings, make_answerer, lambda s, u: ProviderError("provider_timeout", "The language model took too long to respond."))
+    c, _ = client_for(
+        settings,
+        make_answerer,
+        lambda s, u: ProviderError("provider_timeout", "The language model took too long to respond."),
+    )
     r = c.post("/api/ask", json=Q)
     assert r.status_code == 503 and r.json()["reason"] == "provider_timeout"
 
@@ -78,7 +86,11 @@ def test_missing_api_key_gives_setup_message_not_crash(settings, make_answerer, 
     s = dataclasses.replace(settings, llm_provider="anthropic", anthropic_api_key="")
     c = TestClient(create_app(s), raise_server_exceptions=False)
     r = c.post("/api/ask", json=Q)
-    assert r.status_code == 503 and r.json()["reason"] == "provider_not_configured" and "ANTHROPIC_API_KEY" in r.json()["message"]
+    assert (
+        r.status_code == 503
+        and r.json()["reason"] == "provider_not_configured"
+        and "ANTHROPIC_API_KEY" in r.json()["message"]
+    )
     assert "setup_problem" in c.get("/api/collection").json()
 
 
@@ -97,7 +109,7 @@ def test_ui_page_is_served_with_accessibility_basics(settings, make_answerer):
     html = c.get("/").text
     assert '<html lang="en">' in html and 'for="question"' in html and "viewport" in html and "Prototype" in html
     assert c.get("/static/app.js").status_code == 200 and c.get("/static/styles.css").status_code == 200
-    assert "innerHTML" not in c.get("/static/app.js").text   # server text must only be inserted as text
+    assert "innerHTML" not in c.get("/static/app.js").text  # server text must only be inserted as text
 
 
 def test_openapi_and_docs_not_exposed(settings, make_answerer):

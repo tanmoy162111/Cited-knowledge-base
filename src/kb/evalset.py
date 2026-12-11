@@ -1,4 +1,5 @@
 """Evaluation dataset: loading and validation (independent of any model output)."""
+
 from __future__ import annotations
 
 import json
@@ -59,7 +60,9 @@ def validate_dataset(questions: list[dict], chunks: list[Chunk]) -> list[str]:
             for sup in q.get("support", []):
                 page = pages.get((sup.get("doc_id"), sup.get("page_label")))
                 if page is None:
-                    problems.append(f"{qid}: citation {sup.get('doc_id')} p.{sup.get('page_label')} is not a valid document location")
+                    problems.append(
+                        f"{qid}: citation {sup.get('doc_id')} p.{sup.get('page_label')} is not a valid document location"
+                    )
                 elif normalise(sup.get("quote", "")) not in normalise(page):
                     problems.append(f"{qid}: supporting quote not found on {sup.get('page_label')}")
             # leak check: the user-facing question must not contain the answer or the evidence quote

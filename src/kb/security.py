@@ -1,4 +1,5 @@
 """Request controls: input validation, per-client rate limit, hard daily cap, log hygiene."""
+
 from __future__ import annotations
 
 import json
@@ -63,7 +64,7 @@ class DailyCap:
     def _load(self) -> dict:
         try:
             return json.loads(self.path.read_text())
-        except (OSError, ValueError):
+        except OSError, ValueError:
             return {}
 
     def try_consume(self) -> bool:

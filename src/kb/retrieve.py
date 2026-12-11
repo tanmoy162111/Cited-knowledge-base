@@ -1,4 +1,5 @@
 """Retrieval with an evidence check that runs BEFORE any model call."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -18,7 +19,7 @@ MIN_SEMANTIC = 0.30
 @dataclass
 class Retrieval:
     hits: list[Hit]
-    status: str                       # "ok" | "no_evidence" | "unknown_identifier"
+    status: str  # "ok" | "no_evidence" | "unknown_identifier"
     detail: str = ""
     unknown_ids: list[str] = field(default_factory=list)
 
@@ -27,7 +28,9 @@ def evidence_status(hits: list[Hit]) -> str:
     if not hits:
         return "no_evidence"
     best = hits[0]
-    strong = any(h.bm25_norm >= MIN_BM25_NORM and h.coverage >= 0.34 for h in hits) or any(h.semantic >= MIN_SEMANTIC and h.coverage >= 0.34 for h in hits)
+    strong = any(h.bm25_norm >= MIN_BM25_NORM and h.coverage >= 0.34 for h in hits) or any(
+        h.semantic >= MIN_SEMANTIC and h.coverage >= 0.34 for h in hits
+    )
     return "ok" if strong else "no_evidence"
 
 
@@ -40,10 +43,17 @@ class Retriever:
         unknown = self.index.has_unknown_identifier(question)
         hits = self.index.search(question, self.top_k)
         if unknown:
-            return Retrieval(hits=[], status="unknown_identifier", detail=f"identifier(s) not found in the documents: {', '.join(unknown)}", unknown_ids=unknown)
+            return Retrieval(
+                hits=[],
+                status="unknown_identifier",
+                detail=f"identifier(s) not found in the documents: {', '.join(unknown)}",
+                unknown_ids=unknown,
+            )
         status = evidence_status(hits)
         if status != "ok":
-            return Retrieval(hits=hits, status=status, detail="the closest passages are too weakly related to the question")
+            return Retrieval(
+                hits=hits, status=status, detail="the closest passages are too weakly related to the question"
+            )
         return Retrieval(hits=hits, status="ok")
 
 

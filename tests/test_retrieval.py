@@ -11,7 +11,7 @@ def test_keyword_search_finds_exact_product_code(retriever):
 
 
 def test_everyday_wording_reaches_technical_wording(retriever):
-    assert "corrosion" in retriever.index.query_terms("rusting")          # synonym lexicon expands the query
+    assert "corrosion" in retriever.index.query_terms("rusting")  # synonym lexicon expands the query
     res = retriever.retrieve("Do steel fasteners rust in wet wood?")
     assert res.status == "ok"
     assert res.hits[0].chunk.page_label == f"9{DASH}3"

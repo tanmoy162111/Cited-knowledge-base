@@ -3,6 +3,7 @@
 Every chunk keeps the document id, the printed page label (e.g. "8-3"), the PDF page
 number, and the nearest section heading, so a citation can always be traced back.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -89,7 +90,9 @@ def extract_page_texts(pdf: Path, first: int, last: int) -> list[str]:
     try:
         proc = subprocess.run(
             ["pdftotext", "-f", str(first), "-l", str(last), str(pdf), "-"],
-            capture_output=True, timeout=300, check=False,
+            capture_output=True,
+            timeout=300,
+            check=False,
         )
     except subprocess.TimeoutExpired as exc:
         raise IngestError(f"pdftotext timed out on {pdf.name}") from exc
@@ -138,7 +141,7 @@ def parse_toc(first_page_text: str) -> set[str]:
     heads: set[str] = set()
     buf = ""
     started = False
-    for ln in lines[i + 1:]:
+    for ln in lines[i + 1 :]:
         ln = ln.strip()
         if not ln:
             if started:
@@ -166,7 +169,9 @@ def page_label(chapter: str, first_pdf_page: int, pdf_page: int) -> str:
     return f"{chapter}{DASH}{pdf_page - first_pdf_page + 1}"
 
 
-def chunk_page(doc: dict, section: dict, pdf_page: int, text: str, heading: str, known: set[str] | None = None) -> tuple[list[Chunk], str]:
+def chunk_page(
+    doc: dict, section: dict, pdf_page: int, text: str, heading: str, known: set[str] | None = None
+) -> tuple[list[Chunk], str]:
     """Split one page into chunks <= MAX_CHUNK_CHARS. Returns chunks and the heading in force at page end."""
     label = page_label(section["chapter"], section["first_pdf_page"], pdf_page)
     chunks: list[Chunk] = []
@@ -178,10 +183,17 @@ def chunk_page(doc: dict, section: dict, pdf_page: int, text: str, heading: str,
         body = " ".join(buf).strip()
         if len(body) >= 40:
             idx = len(chunks)
-            chunks.append(Chunk(
-                id=f"{doc['id']}:{label}:{idx}", doc_id=doc["id"], doc_title=doc["title"],
-                page_label=label, pdf_page=pdf_page, section=buf_heading or section["label"], text=body,
-            ))
+            chunks.append(
+                Chunk(
+                    id=f"{doc['id']}:{label}:{idx}",
+                    doc_id=doc["id"],
+                    doc_title=doc["title"],
+                    page_label=label,
+                    pdf_page=pdf_page,
+                    section=buf_heading or section["label"],
+                    text=body,
+                )
+            )
         buf = []
 
     for lines in clean_page(text):
@@ -228,7 +240,9 @@ def ingest(settings: Settings, force: bool = False) -> IngestReport:
             report.errors.append(f"{doc['id']}: unsupported file type '{pdf.suffix}' (only .pdf is supported)")
             continue
         if not pdf.exists():
-            report.errors.append(f"{doc['id']}: source file missing at {doc['file']} (see docs/SOURCES.md for the download command)")
+            report.errors.append(
+                f"{doc['id']}: source file missing at {doc['file']} (see docs/SOURCES.md for the download command)"
+            )
             continue
         if pdf.stat().st_size == 0 or pdf.stat().st_size > MAX_PDF_BYTES:
             report.errors.append(f"{doc['id']}: file is empty or larger than {MAX_PDF_BYTES >> 20} MB")
@@ -236,7 +250,9 @@ def ingest(settings: Settings, force: bool = False) -> IngestReport:
         digest = sha256_file(pdf)
         report.source_sha256[doc["id"]] = digest
         if digest != doc["sha256"]:
-            report.errors.append(f"{doc['id']}: checksum {digest[:12]}... does not match manifest {doc['sha256'][:12]}...")
+            report.errors.append(
+                f"{doc['id']}: checksum {digest[:12]}... does not match manifest {doc['sha256'][:12]}..."
+            )
             continue
         for section in doc["sections"]:
             first, last = section["first_pdf_page"], section["last_pdf_page"]
@@ -249,21 +265,35 @@ def ingest(settings: Settings, force: bool = False) -> IngestReport:
             heading = ""
             known = parse_toc(texts[0])
             if len(known) < 3:
-                report.warnings.append(f"{doc['id']} {section['label']}: contents list not recognised; sections fall back to chapter name")
+                report.warnings.append(
+                    f"{doc['id']} {section['label']}: contents list not recognised; sections fall back to chapter name"
+                )
             for offset, text in enumerate(texts):
                 pdf_page = first + offset
                 if len(text.strip()) < MIN_PAGE_CHARS:
-                    report.warnings.append(f"{doc['id']} pdf page {pdf_page}: very little text ({len(text.strip())} chars)")
+                    report.warnings.append(
+                        f"{doc['id']} pdf page {pdf_page}: very little text ({len(text.strip())} chars)"
+                    )
                 label = page_label(section["chapter"], first, pdf_page)
                 if label not in text:  # the printed page number must match the label we will cite
-                    report.errors.append(f"{doc['id']} pdf page {pdf_page}: expected printed page label {label} not found on the page")
+                    report.errors.append(
+                        f"{doc['id']} pdf page {pdf_page}: expected printed page label {label} not found on the page"
+                    )
                     continue
                 page_chunks, heading = chunk_page(doc, section, pdf_page, text, heading, known)
                 if not page_chunks:
-                    report.warnings.append(f"{doc['id']} pdf page {pdf_page} ({label}): no chunks (reference list or blank page skipped on purpose)")
+                    report.warnings.append(
+                        f"{doc['id']} pdf page {pdf_page} ({label}): no chunks (reference list or blank page skipped on purpose)"
+                    )
                 report.pages_extracted += 1
-                pages_meta.append({"doc_id": doc["id"], "pdf_page": pdf_page,
-                                   "label": page_label(section["chapter"], first, pdf_page), "chunks": len(page_chunks)})
+                pages_meta.append(
+                    {
+                        "doc_id": doc["id"],
+                        "pdf_page": pdf_page,
+                        "label": page_label(section["chapter"], first, pdf_page),
+                        "chunks": len(page_chunks),
+                    }
+                )
                 all_chunks.extend(page_chunks)
 
     # de-duplicate identical text on the same page (repeatable, no uncontrolled duplicates)
@@ -292,7 +322,9 @@ def corpus_fingerprint(settings: Settings) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
-def write_index_files(settings: Settings, corpus: dict, chunks: list[Chunk], report: IngestReport, pages_meta: list[dict]) -> None:
+def write_index_files(
+    settings: Settings, corpus: dict, chunks: list[Chunk], report: IngestReport, pages_meta: list[dict]
+) -> None:
     out = settings.index_dir
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "chunks.jsonl.tmp"
@@ -314,7 +346,7 @@ def index_is_current(settings: Settings) -> bool:
         return False
     try:
         return json.loads(meta_path.read_text()).get("fingerprint") == corpus_fingerprint(settings)
-    except (OSError, ValueError, IngestError):
+    except OSError, ValueError, IngestError:
         return False
 
 

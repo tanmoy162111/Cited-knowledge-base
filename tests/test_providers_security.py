@@ -8,6 +8,7 @@ from kb.security import DailyCap, InvalidQuestion, RateLimiter, redact, validate
 def test_ollama_timeout_maps_to_provider_timeout(monkeypatch):
     def boom(*a, **k):
         raise httpx.ReadTimeout("slow")
+
     monkeypatch.setattr(httpx, "post", boom)
     with pytest.raises(ProviderError) as e:
         OllamaProvider("http://x", "m", 1).generate("s", "u")
@@ -56,11 +57,12 @@ def test_anthropic_usage_and_cost(monkeypatch):
     r = p.generate("s", "u")
     assert (r.input_tokens, r.output_tokens) == (1000, 200)
     assert p.cost_usd(r) == pytest.approx(0.002)
-    assert AnthropicProvider("k", "m", 1, None, None).cost_usd(r) is None   # unknown price: say so, don't guess
+    assert AnthropicProvider("k", "m", 1, None, None).cost_usd(r) is None  # unknown price: say so, don't guess
 
 
 def test_unknown_provider_name(settings):
     import dataclasses
+
     with pytest.raises(ProviderError):
         make_provider(dataclasses.replace(settings, llm_provider="nonsense"))
 
@@ -79,7 +81,7 @@ def test_rate_limiter_window():
     t = [0.0]
     rl = RateLimiter(2, clock=lambda: t[0])
     assert rl.allow("a") and rl.allow("a") and not rl.allow("a")
-    assert rl.allow("b")                  # separate client
+    assert rl.allow("b")  # separate client
     t[0] = 61
     assert rl.allow("a")
 
@@ -87,10 +89,11 @@ def test_rate_limiter_window():
 def test_daily_cap_persists_and_resets(tmp_path):
     day = ["2026-01-01"]
     from datetime import date
+
     today = lambda: date.fromisoformat(day[0])
     cap = DailyCap(2, tmp_path / "u.json", today)
     assert cap.try_consume() and cap.try_consume() and not cap.try_consume()
-    assert not DailyCap(2, tmp_path / "u.json", today).try_consume()   # a restart does not reset the cap
+    assert not DailyCap(2, tmp_path / "u.json", today).try_consume()  # a restart does not reset the cap
     day[0] = "2026-01-02"
     assert DailyCap(2, tmp_path / "u.json", today).try_consume()
 

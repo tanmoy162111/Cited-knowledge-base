@@ -4,6 +4,7 @@ Keyword search finds exact identifiers and technical terms. The LSA index (TF-ID
 truncated SVD) captures related vocabulary. A small hand-written synonym lexicon
 bridges everyday wording to the handbook's wording. Results are fused with reciprocal-rank fusion.
 """
+
 from __future__ import annotations
 
 import json
@@ -20,9 +21,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from .ingest import Chunk
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:[-.][a-z0-9]+)*")
-STOPWORDS = frozenset("""a an and are as at be been by can could do does for from has have how i in is it its of on or
+STOPWORDS = frozenset(
+    """a an and are as at be been by can could do does for from has have how i in is it its of on or
 should so than that the their then there these they this to was we were what when where which who why will with would you your
-about between into over per up out if not no any each both more most other some such only own same too very s t just also""".split())
+about between into over per up out if not no any each both more most other some such only own same too very s t just also""".split()
+)
 
 
 def stem(tok: str) -> str:
@@ -55,16 +58,18 @@ def load_synonyms(path: Path | None) -> dict[str, list[str]]:
 @dataclass
 class Hit:
     chunk: Chunk
-    score: float          # fused rank score (for ordering only)
-    bm25: float           # raw BM25
-    bm25_norm: float      # BM25 divided by the best score this query could reach (0-1, corpus-size independent)
-    coverage: float       # fraction of distinct query terms present in the chunk (0-1)
-    semantic: float       # LSA cosine similarity (0-1)
-    methods: list[str]    # which retrievers surfaced it
+    score: float  # fused rank score (for ordering only)
+    bm25: float  # raw BM25
+    bm25_norm: float  # BM25 divided by the best score this query could reach (0-1, corpus-size independent)
+    coverage: float  # fraction of distinct query terms present in the chunk (0-1)
+    semantic: float  # LSA cosine similarity (0-1)
+    methods: list[str]  # which retrievers surfaced it
 
 
 class HybridIndex:
-    def __init__(self, chunks: list[Chunk], synonyms: dict[str, list[str]] | None = None, k1: float = 1.5, b: float = 0.75):
+    def __init__(
+        self, chunks: list[Chunk], synonyms: dict[str, list[str]] | None = None, k1: float = 1.5, b: float = 0.75
+    ):
         if not chunks:
             raise ValueError("cannot build an index from zero chunks")
         self.chunks = chunks
@@ -101,7 +106,10 @@ class HybridIndex:
     def has_unknown_identifier(self, query: str) -> list[str]:
         """Identifier-like tokens (contain a digit and a letter, or look like SKU-123) absent from the corpus."""
         # code-like tokens: letters then digits ("XK-4400", "SKU123", "D4442"); plain "1-inch" or "16d" are not codes
-        ids = re.findall(r"(?<![\w-])[A-Za-z]{1,6}-?\d{2,}[A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b|(?<![\w-])[A-Za-z]{2,6}-\d+[A-Za-z0-9-]*\b", query)
+        ids = re.findall(
+            r"(?<![\w-])[A-Za-z]{1,6}-?\d{2,}[A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b|(?<![\w-])[A-Za-z]{2,6}-\d+[A-Za-z0-9-]*\b",
+            query,
+        )
         corpus_text = " ".join(c.text.lower() for c in self.chunks)
         return [i for i in ids if i.lower() not in corpus_text]
 
@@ -147,5 +155,15 @@ class HybridIndex:
         for i in sorted(fused, key=fused.get, reverse=True)[:top_k]:
             chunk_terms = self.tf[i]
             cov = (sum(1 for w in distinct if w in chunk_terms) / len(distinct)) if distinct else 0.0
-            hits.append(Hit(self.chunks[i], fused[i], float(bm[i]), float(bm[i]) / ceiling, cov, float(max(sem[i], 0.0)), methods[i]))
+            hits.append(
+                Hit(
+                    self.chunks[i],
+                    fused[i],
+                    float(bm[i]),
+                    float(bm[i]) / ceiling,
+                    cov,
+                    float(max(sem[i], 0.0)),
+                    methods[i],
+                )
+            )
         return hits

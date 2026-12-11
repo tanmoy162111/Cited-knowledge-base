@@ -15,7 +15,7 @@ def test_extraction_keeps_page_labels_and_pdf_pages(chunks):
     assert {c.pdf_page for c in chunks} == {1, 2, 3}
     drying = next(c for c in chunks if "40 to 45 degrees" in c.text)
     assert drying.page_label == f"9{DASH}2" and drying.pdf_page == 2 and drying.doc_id == "fixture"
-    assert drying.section == "Widget Drying"   # heading comes from the contents list
+    assert drying.section == "Widget Drying"  # heading comes from the contents list
 
 
 def test_running_footer_is_not_part_of_chunk_text(chunks):
@@ -23,7 +23,13 @@ def test_running_footer_is_not_part_of_chunk_text(chunks):
 
 
 def test_toc_parser():
-    heads = parse_toc("Contents\n\nFiber Saturation and Maximum\nContent 4" + DASH + "2\nWater Vapor Sorption 4" + DASH + "3\n\nBody text")
+    heads = parse_toc(
+        "Contents\n\nFiber Saturation and Maximum\nContent 4"
+        + DASH
+        + "2\nWater Vapor Sorption 4"
+        + DASH
+        + "3\n\nBody text"
+    )
     assert heads == {"Fiber Saturation and Maximum Content", "Water Vapor Sorption"}
 
 
@@ -77,6 +83,7 @@ def test_malformed_pdf_fails_loudly(tmp_path, settings):
     bad.write_bytes(b"%PDF-1.4 garbage that is not a pdf")
     data = json.loads(corpus.read_text())
     import hashlib
+
     data["documents"][0]["sha256"] = hashlib.sha256(bad.read_bytes()).hexdigest()
     corpus.write_text(json.dumps(data))
     with pytest.raises(IngestError):
@@ -85,7 +92,7 @@ def test_malformed_pdf_fails_loudly(tmp_path, settings):
 
 def test_wrong_page_label_is_an_error(tmp_path, settings):
     corpus = json.loads(settings.corpus_path.read_text())
-    corpus["documents"][0]["sections"][0]["chapter"] = "7"   # printed labels say 9-x
+    corpus["documents"][0]["sections"][0]["chapter"] = "7"  # printed labels say 9-x
     settings.corpus_path.write_text(json.dumps(corpus))
     with pytest.raises(IngestError, match="printed page label"):
         ingest(settings)

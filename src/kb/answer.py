@@ -1,4 +1,5 @@
 """Evidence-grounded answering. The model proposes; application code verifies every claim it can."""
+
 from __future__ import annotations
 
 import difflib
@@ -54,12 +55,12 @@ class Citation:
 
 @dataclass
 class AnswerResult:
-    status: str                    # "answered" | "refused" | "error"
-    reason: str                    # machine-readable cause
+    status: str  # "answered" | "refused" | "error"
+    reason: str  # machine-readable cause
     answer: str = ""
-    message: str = ""              # human-readable explanation for refusals/errors
+    message: str = ""  # human-readable explanation for refusals/errors
     citations: list[Citation] = field(default_factory=list)
-    related: list[dict] = field(default_factory=list)   # closest passages shown on refusal (NOT citations)
+    related: list[dict] = field(default_factory=list)  # closest passages shown on refusal (NOT citations)
     retrieved_ids: list[str] = field(default_factory=list)
     provider: str = ""
     model: str = ""
@@ -124,8 +125,8 @@ def parse_model_json(text: str) -> _ModelOut | None:
     if start < 0 or end <= start:
         return None
     try:
-        return _ModelOut.model_validate(json.loads(text[start:end + 1]))
-    except (ValueError, ValidationError):
+        return _ModelOut.model_validate(json.loads(text[start : end + 1]))
+    except ValueError, ValidationError:
         return None
 
 
@@ -137,8 +138,14 @@ def build_user_prompt(question: str, hits) -> str:
     blocks = []
     for i, h in enumerate(hits, 1):
         c = h.chunk
-        blocks.append(f'<source id="S{i}" document="{c.doc_title}" page="{c.page_label}" section="{c.section}">\n{_escape(c.text)}\n</source>')
-    return "SOURCES:\n" + "\n".join(blocks) + f"\n\n<question>\n{_escape(question)}\n</question>\n\nReturn the JSON object now."
+        blocks.append(
+            f'<source id="S{i}" document="{c.doc_title}" page="{c.page_label}" section="{c.section}">\n{_escape(c.text)}\n</source>'
+        )
+    return (
+        "SOURCES:\n"
+        + "\n".join(blocks)
+        + f"\n\n<question>\n{_escape(question)}\n</question>\n\nReturn the JSON object now."
+    )
 
 
 def source_link(download_url: str | None, pdf_page: int) -> str:
@@ -151,8 +158,15 @@ class Answerer:
         self.docs = corpus_docs or {}
 
     def _related(self, hits, limit=3) -> list[dict]:
-        return [{"doc_title": h.chunk.doc_title, "page_label": h.chunk.page_label, "section": h.chunk.section,
-                 "snippet": h.chunk.text[:220]} for h in hits[:limit]]
+        return [
+            {
+                "doc_title": h.chunk.doc_title,
+                "page_label": h.chunk.page_label,
+                "section": h.chunk.section,
+                "snippet": h.chunk.text[:220],
+            }
+            for h in hits[:limit]
+        ]
 
     def _base(self) -> dict:
         return dict(provider=self.provider.name, model=self.provider.model, test_mode=self.provider.is_test_double)
@@ -162,22 +176,53 @@ class Answerer:
         base = self._base()
         ids = [h.chunk.id for h in ret.hits]
         if ret.status == "unknown_identifier":
-            return AnswerResult("refused", "unknown_identifier", message=f"{REFUSAL_TEXT} {ret.detail.capitalize()}.", retrieved_ids=[], **base)
+            return AnswerResult(
+                "refused",
+                "unknown_identifier",
+                message=f"{REFUSAL_TEXT} {ret.detail.capitalize()}.",
+                retrieved_ids=[],
+                **base,
+            )
         if ret.status != "ok":
-            return AnswerResult("refused", "no_evidence", message=f"{REFUSAL_TEXT} {ret.detail.capitalize()}.", related=self._related(ret.hits), retrieved_ids=ids, **base)
+            return AnswerResult(
+                "refused",
+                "no_evidence",
+                message=f"{REFUSAL_TEXT} {ret.detail.capitalize()}.",
+                related=self._related(ret.hits),
+                retrieved_ids=ids,
+                **base,
+            )
 
         try:
             res: LLMResult = self.provider.generate(SYSTEM_PROMPT, build_user_prompt(question, ret.hits))
         except ProviderError as exc:
             return AnswerResult("error", exc.code, message=exc.message, retrieved_ids=ids, **base)
 
-        common = dict(retrieved_ids=ids, input_tokens=res.input_tokens, output_tokens=res.output_tokens,
-                      cost_usd=self.provider.cost_usd(res), latency_s=res.latency_s, raw_model_text=res.text, **base)
+        common = dict(
+            retrieved_ids=ids,
+            input_tokens=res.input_tokens,
+            output_tokens=res.output_tokens,
+            cost_usd=self.provider.cost_usd(res),
+            latency_s=res.latency_s,
+            raw_model_text=res.text,
+            **base,
+        )
         out = parse_model_json(res.text)
         if out is None:
-            return AnswerResult("error", "model_output_invalid", message="The model's reply could not be understood, so no answer is shown. Please try again.", **common)
+            return AnswerResult(
+                "error",
+                "model_output_invalid",
+                message="The model's reply could not be understood, so no answer is shown. Please try again.",
+                **common,
+            )
         if not out.answerable:
-            return AnswerResult("refused", "model_declined", message=REFUSAL_TEXT + " The retrieved passages do not establish an answer.", related=self._related(ret.hits), **common)
+            return AnswerResult(
+                "refused",
+                "model_declined",
+                message=REFUSAL_TEXT + " The retrieved passages do not establish an answer.",
+                related=self._related(ret.hits),
+                **common,
+            )
         return self._verify(out, ret, common)
 
     def _verify(self, out: _ModelOut, ret: Retrieval, common: dict) -> AnswerResult:
@@ -189,8 +234,13 @@ class Answerer:
             page_text[k] = page_text.get(k, "") + " " + h.chunk.text
 
         def withheld(reason: str, why: str) -> AnswerResult:
-            return AnswerResult("refused", reason, message=f"{REFUSAL_TEXT} (An answer was drafted but withheld because {why}.)",
-                                related=self._related(ret.hits), **common)
+            return AnswerResult(
+                "refused",
+                reason,
+                message=f"{REFUSAL_TEXT} (An answer was drafted but withheld because {why}.)",
+                related=self._related(ret.hits),
+                **common,
+            )
 
         if not out.answer.strip() or not out.citations:
             return withheld("missing_citation", "it had no verifiable citation")
@@ -208,14 +258,28 @@ class Answerer:
             if sid not in order:
                 order.append(sid)
                 doc = self.docs.get(chunk.doc_id, {})
-                cites.append(Citation(len(order), sid, chunk.doc_id, chunk.doc_title, chunk.page_label, chunk.pdf_page,
-                                      chunk.section, c.quote.strip(), page_text[(chunk.doc_id, chunk.page_label)].strip(), source_link(doc.get("download_url"), chunk.pdf_page)))
+                cites.append(
+                    Citation(
+                        len(order),
+                        sid,
+                        chunk.doc_id,
+                        chunk.doc_title,
+                        chunk.page_label,
+                        chunk.pdf_page,
+                        chunk.section,
+                        c.quote.strip(),
+                        page_text[(chunk.doc_id, chunk.page_label)].strip(),
+                        source_link(doc.get("download_url"), chunk.pdf_page),
+                    )
+                )
         evidence = " ".join(page_text[(by_id[s].doc_id, by_id[s].page_label)] for s in order)
         missing = numbers(out.answer) - numbers(evidence)
         # source markers like [S1] are not evidence numbers
         missing = {m for m in missing if not re.fullmatch(r"\d", m) or f"S{m}" not in by_id}
         if missing:
-            return withheld("unsupported_numbers", f"it stated figures ({', '.join(sorted(missing))}) not found in the cited text")
+            return withheld(
+                "unsupported_numbers", f"it stated figures ({', '.join(sorted(missing))}) not found in the cited text"
+            )
         text = out.answer
         for n, sid in enumerate(order, 1):
             text = re.sub(rf"\[?\b{sid}\b\]?", f"[{n}]", text, flags=re.I)

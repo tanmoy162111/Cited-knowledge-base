@@ -1,4 +1,5 @@
 """Command line: `python -m kb.cli ingest | status`."""
+
 from __future__ import annotations
 
 import json
