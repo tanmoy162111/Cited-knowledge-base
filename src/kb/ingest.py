@@ -14,6 +14,9 @@ import subprocess
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
+
+from pydantic import BaseModel, Field, StrictInt, ValidationError, field_validator, model_validator
 
 from .config import ROOT, Settings, configure_logging, load_env
 
@@ -59,15 +62,65 @@ class IngestReport:
         return not self.errors and self.pages_extracted == self.pages_expected > 0
 
 
+class _Section(BaseModel):
+    label: str = Field(min_length=1)
+    chapter: str = Field(min_length=1)
+    first_pdf_page: StrictInt = Field(ge=1)  # strict: ingestion consumes the raw dict, so no "95" -> 95 coercion
+    last_pdf_page: StrictInt = Field(ge=1)
+
+    @model_validator(mode="after")
+    def _ordered(self) -> _Section:
+        if self.last_pdf_page < self.first_pdf_page:
+            raise ValueError("last_pdf_page is before first_pdf_page")
+        return self
+
+
+class _Document(BaseModel):
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    publisher: str = Field(min_length=1)
+    file: str = Field(min_length=1)
+    retrieved: str = Field(min_length=1)
+    licence: str = Field(min_length=1)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    source_url: str
+    download_url: str
+    sections: list[_Section] = Field(min_length=1)
+
+    @field_validator("source_url", "download_url")
+    @classmethod
+    def _http_url(cls, v: str) -> str:
+        parts = urlsplit(v)
+        if parts.scheme not in {"http", "https"} or not parts.netloc:  # these become links in the UI
+            raise ValueError("must be an http(s) URL")
+        return v
+
+
+class _Manifest(BaseModel):
+    # Extra fields (e.g. short_title) are allowed: descriptive metadata must not break ingestion.
+    collection_name: str = Field(min_length=1)
+    collection_description: str
+    documents: list[_Document] = Field(min_length=1)
+
+
+def _manifest_problem(exc: ValidationError) -> str:
+    parts = []
+    for err in exc.errors()[:5]:
+        loc = ".".join(str(p) for p in err["loc"])
+        parts.append(f"{loc}: {'missing field' if err['type'] == 'missing' else err['msg']}")
+    return "corpus manifest invalid: " + "; ".join(parts)
+
+
 def load_corpus(path: Path) -> dict:
-    data = json.loads(Path(path).read_text())
-    for key in ("collection_name", "documents"):
-        if key not in data:
-            raise IngestError(f"corpus manifest missing '{key}'")
-    for doc in data["documents"]:
-        for key in ("id", "title", "file", "sections", "licence", "source_url", "retrieved"):
-            if key not in doc:
-                raise IngestError(f"document {doc.get('id', '?')} missing '{key}'")
+    """Read and validate the corpus manifest; return the raw dict (the fingerprint hashes it unchanged)."""
+    try:
+        data = json.loads(Path(path).read_text())
+    except json.JSONDecodeError as exc:
+        raise IngestError(f"corpus manifest {Path(path).name} is not valid JSON: line {exc.lineno}") from exc
+    try:
+        _Manifest.model_validate(data)
+    except ValidationError as exc:
+        raise IngestError(_manifest_problem(exc)) from exc
     return data
 
 
