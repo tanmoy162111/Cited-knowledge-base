@@ -70,5 +70,12 @@
     "research": "opus",
     "execution": "sonnet",
     "verification": "sonnet"
+  },
+  "model_overrides": {
+    "gsd-project-researcher": "opus",
+    "gsd-phase-researcher": "opus",
+    "gsd-research-synthesizer": "opus",
+    "gsd-roadmapper": "opus",
+    "gsd-planner": "opus"
   }
 }
