@@ -26,6 +26,8 @@ dev = [
 line-length = 120
 target-version = "py314"
 src = ["src", "tests"]
+# Planning docs are prose with illustrative code fences, not source; ruff 0.17 would otherwise format their code blocks.
+extend-exclude = [".planning"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
