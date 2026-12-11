@@ -19,4 +19,19 @@ testpaths = ["tests"]
 dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.1",
+    "ruff>=0.17.7",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# The formatter owns line length. The remaining over-120 lines are long string literals (prompts, CSP header,
+# user-facing messages) in measured modules that cannot be wrapped without touching behaviour-sensitive text.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kb"]
